@@ -1,0 +1,19 @@
+// Copyright 2026 olivetty (https://github.com/olivetty)
+// SPDX-License-Identifier: MIT
+
+//! The crate root of the Rattle build (the proved one). Cargo builds `lib.rs` instead, which reads the same files and
+//! has the crate's documentation.
+
+mod document;
+mod dump;
+mod html_tables;
+mod tokenizer;
+mod tokens;
+mod tree;
+mod tree_tables;
+
+pub use document::{
+    parse, parse_fragment, parse_with, Attribute, AttributeNamespace, Attributes, Children, Context, Descendants,
+    Document, Namespace, Node, NodeId, NodeKind, Options, QuirksMode,
+};
+pub use tokens::{State, Token, TokenAttribute, TokenAttributes, Tokenizer};

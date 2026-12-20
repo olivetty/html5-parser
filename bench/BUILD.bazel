@@ -1,0 +1,14 @@
+load("@rattle//bazel:rules.bzl", "rattle_binary")
+
+# The `bench` example (examples/bench.rs) as a program built by Rattle: proved, and at O3 (every pass of the backend), so
+# that the proved build can be timed (README.md, "Measurements"). `bazel build //bench:bench`.
+rattle_binary(
+    name = "bench",
+    srcs = ["//:examples/bench.rs"],
+    root = "//:examples/bench.rs",
+    o3 = True,
+    deps = [
+        "//:html5_parser",
+        "@rattle//library/std",
+    ],
+)

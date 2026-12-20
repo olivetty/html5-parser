@@ -1,0 +1,14 @@
+load("@rattle//bazel:rules.bzl", "rattle_library")
+
+# The proved build: Rattle's compiler proves that the code in src/ never aborts and that it ends (the `.rt` files, with
+# the contracts and the loop invariants of proofs/), and that the `.rs` files are memory safe.
+# src/lib.rt is its root; Cargo builds src/lib.rs instead (see README.md, "Build and test").
+rattle_library(
+    name = "html5_parser",
+    root = "src/lib.rt",
+    visibility = ["//visibility:public"],
+    deps = ["@rattle//library/std"],
+)
+
+# The `bench` example, which //bench:bench builds with Rattle.
+exports_files(["examples/bench.rs"])

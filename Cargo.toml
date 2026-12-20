@@ -1,0 +1,26 @@
+[package]
+name = "html5-parser"
+version = "0.1.0"
+edition = "2021"
+description = "An HTML5 tokenizer and tree builder following the WHATWG HTML Standard, written in plain Rattle, which the Rattle compiler proves never to abort and to end"
+license = "MIT"
+repository = "https://github.com/olivetty/html5-parser"
+readme = "README.md"
+keywords = ["html", "html5", "parser", "tokenizer", "whatwg"]
+categories = ["parser-implementations", "web-programming"]
+exclude = ["/fuzz", "/proofs", "/tools", "/bench", "/BUILD.bazel", "/MODULE.bazel", "/.bazelrc", "/.bazelversion"]
+
+[lib]
+path = "src/lib.rs"
+
+[[example]]
+name = "dump"
+path = "examples/dump.rs"
+
+[[example]]
+name = "tokens"
+path = "examples/tokens.rs"
+
+[[example]]
+name = "bench"
+path = "examples/bench.rs"

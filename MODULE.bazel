@@ -1,0 +1,7 @@
+"""html5-parser: an HTML5 tokenizer and tree builder, built with Rattle."""
+
+module(name = "html5_parser")
+
+# Rattle is in no registry. Point Bazel at a clone of https://github.com/anthropics/rattle with a line in
+# user.bazelrc (see README.md): common --override_module=rattle=/path/to/rattle/rattle
+bazel_dep(name = "rattle")

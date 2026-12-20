@@ -1,0 +1,33 @@
+# Coverage-guided fuzzing with cargo-fuzz (libFuzzer, AddressSanitizer): from this folder,
+#   cargo +nightly-2026-08-15 fuzz run tokenizer
+#   cargo +nightly-2026-08-15 fuzz run tree
+# `tools/seed_corpus.py` makes a seed corpus from the test suites' inputs.
+[package]
+name = "html5-parser-fuzz"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+html5-parser = { path = ".." }
+
+[workspace]
+members = ["."]
+
+[[bin]]
+name = "tokenizer"
+path = "fuzz_targets/tokenizer.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "tree"
+path = "fuzz_targets/tree.rs"
+test = false
+doc = false
+bench = false
